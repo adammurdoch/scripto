@@ -92,9 +92,10 @@ class Compiler {
         val firstDigit = discard(oneInRange('1'..'9'))
         val subsequentDigit = discard(oneInRange('0'..'9'))
         val number = check(match(sequence(firstDigit, zeroOrMore(subsequentDigit)))) {
-            try {
-                MappingResult.of(it.toInt())
-            } catch (_: NumberFormatException) {
+            val value = it.toIntOrNull()
+            if (value != null) {
+                MappingResult.of(value)
+            } else {
                 MappingResult.expected("an integer")
             }
         }
